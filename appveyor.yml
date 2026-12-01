@@ -1,0 +1,21 @@
+version: 0.1.{build}
+
+image: Visual Studio 2022
+
+platform: x64
+configuration: Release
+
+install:
+  - cmake --version
+
+build_script:
+  - cmake -B build -G "Visual Studio 17 2022" -A x64
+  - cmake --build build --config Release --parallel
+
+after_build:
+  - dir /s /b build\ArtVocal_artefacts\Release\VST3
+
+artifacts:
+  - path: build\ArtVocal_artefacts\Release\VST3
+    name: ArtVocal-VST3-Windows
+    type: zip
