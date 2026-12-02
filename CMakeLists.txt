@@ -14,11 +14,11 @@ FetchContent_Declare(JUCE
     GIT_SHALLOW ON)
 FetchContent_MakeAvailable(JUCE)
 
-# Apenas VST3 (sem standalone)
+# VST3 + Standalone (programa .exe para abrir o plugin sem DAW)
 juce_add_plugin(ArtVocal
     COMPANY_NAME "ArtAudio"
     PRODUCT_NAME "Art Vocal"
-    FORMATS VST3
+    FORMATS VST3 Standalone
     VST3_CATEGORIES Fx
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE

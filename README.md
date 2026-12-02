@@ -1,4 +1,4 @@
-# Art Vocal (VST3, Windows)
+# Art Vocal (VST3 + Standalone, Windows)
 
 Plugin que pega uma voz principal e gera varias camadas de backing vocal (coro).
 
@@ -19,7 +19,8 @@ cmake -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```
 
-O plugin sai em `build\ArtVocal_artefacts\Release\VST3\Art Vocal.vst3`.
+O plugin sai em `build\ArtVocal_artefacts\Release\VST3\Art Vocal.vst3` e o programa standalone em
+`build\ArtVocal_artefacts\Release\Standalone\Art Vocal.exe` (abre a interface sem precisar de DAW; escolha a saida de audio em Options).
 Copie a pasta/arquivo para `C:\Program Files\Common Files\VST3\` (precisa de administrador) e reescaneie os plugins na DAW.
 
 A primeira configuracao baixa o JUCE (precisa de internet).

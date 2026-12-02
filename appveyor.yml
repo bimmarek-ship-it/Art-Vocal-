@@ -14,8 +14,12 @@ build_script:
 
 after_build:
   - dir /s /b build\ArtVocal_artefacts\Release\VST3
+  - dir /s /b build\ArtVocal_artefacts\Release\Standalone
 
 artifacts:
   - path: build\ArtVocal_artefacts\Release\VST3
     name: ArtVocal-VST3-Windows
+    type: zip
+  - path: build\ArtVocal_artefacts\Release\Standalone
+    name: ArtVocal-Standalone-Windows
     type: zip
