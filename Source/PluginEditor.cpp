@@ -221,8 +221,6 @@ struct ArtVocalEditor::StemsButton : public juce::Component
 ArtVocalEditor::ArtVocalEditor (ArtVocalProcessor& p)
     : AudioProcessorEditor (&p), proc (p)
 {
-    setSize (560, 746);
-
     styleButton (playAll);
     styleButton (loadBtn);
     playAll.onClick = [this]
@@ -275,6 +273,7 @@ ArtVocalEditor::ArtVocalEditor (ArtVocalProcessor& p)
     addChildComponent (viewport);
 
     rebuildRows();
+    setSize (560, 746); // por ultimo: dispara resized(), que usa todos os componentes acima
     startTimerHz (30);
 }
 
@@ -357,6 +356,9 @@ void ArtVocalEditor::paint (juce::Graphics& g)
 
 void ArtVocalEditor::resized()
 {
+    if (gainK == nullptr || loCutK == nullptr || brightK == nullptr || reverbK == nullptr || stems == nullptr)
+        return;
+
     playAll.setBounds (36, 104, 120, 44);
     gainK->setBounds ({ 190, 88, 100, 108 });
     formantBtn.setBounds (30, 160, 150, 26);
