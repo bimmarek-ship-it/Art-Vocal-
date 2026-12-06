@@ -1,3 +1,4 @@
+<img width="562" height="804" alt="Artvocal" src="https://github.com/user-attachments/assets/71763779-c214-4e9b-b861-8d2fbfb546fd" />
 # Art Vocal (VST3 + Standalone, Windows)
 
 Plugin que pega uma voz principal e gera varias camadas de backing vocal (coro).
