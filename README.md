@@ -1,4 +1,3 @@
-<img width="562" height="804" alt="Artvocal" src="https://github.com/user-attachments/assets/71763779-c214-4e9b-b861-8d2fbfb546fd" />
 # Art Vocal (VST3 + Standalone, Windows)
 
 Plugin que pega uma voz principal e gera varias camadas de backing vocal (coro).
@@ -53,3 +52,14 @@ Obs.: o plano gratis do AppVeyor cobre repositorios publicos; privados exigem pl
 O script do instalador esta em `installer/ArtVocal.iss` (Inno Setup), mas esta DESATIVADO no build por enquanto. Para gerar, rode o ISCC nele depois do build; ele produz `ArtVocal-Setup.exe`. Ele copia o plugin para
 `C:\Program Files\Common Files\VST3\Art Vocal.vst3` (pede administrador). Baixe o artefato **ArtVocal-Installer**.
 O runtime do Visual C++ vai embutido no plugin, entao nao precisa instalar o VC++ Redistributable.
+
+## ASIO / ASIO4ALL (somente Standalone)
+- **No VST3 nao precisa fazer nada**: quem escolhe o driver de audio e a DAW (ASIO4ALL, placa, etc.).
+- No **Standalone**, o ASIO precisa do ASIO SDK da Steinberg, que tem licenca propria e **nao pode ser colocado neste
+  repositorio**. Baixe em steinberg.net/asiosdk (confira os termos) e compile apontando a pasta:
+  `cmake -B build -G "Visual Studio 17 2022" -A x64 -DARTVOCAL_ASIO_SDK_DIR="C:/caminho/asiosdk"`
+  (a pasta que contem `common/iasiodrv.h`).
+- No GitHub Actions: cadastre o secret `ASIO_SDK_URL` (link privado para o seu zip do SDK) e o build habilita o ASIO sozinho.
+- Com ASIO habilitado e o ASIO4ALL instalado, abra o standalone, clique em **Options -> Audio/MIDI Settings** e
+  escolha o tipo de dispositivo **ASIO** e o driver **ASIO4ALL v2**.
+- Sem o SDK, o standalone usa Windows Audio (WASAPI) / DirectSound normalmente.

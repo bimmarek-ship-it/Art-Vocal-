@@ -27,6 +27,31 @@ juce_add_plugin(ArtVocal
     PLUGIN_CODE ArVo
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
+# ---------------------------------------------------------------------------------------------
+# Suporte a ASIO (ASIO4ALL e placas com driver ASIO) no Standalone. OPCIONAL.
+# O ASIO SDK da Steinberg tem licenca propria e NAO vem neste projeto: baixe em steinberg.net/asiosdk
+# e aponte a pasta com -DARTVOCAL_ASIO_SDK_DIR="C:/caminho/asiosdk" (a que contem a pasta "common").
+# Sem esta opcao o programa funciona normalmente com WASAPI/DirectSound.
+# ---------------------------------------------------------------------------------------------
+set(ARTVOCAL_ASIO_SDK_DIR "" CACHE PATH "Pasta do ASIO SDK da Steinberg (contem common/iasiodrv.h). Opcional.")
+if(WIN32 AND ARTVOCAL_ASIO_SDK_DIR)
+    if(EXISTS "${ARTVOCAL_ASIO_SDK_DIR}/common/iasiodrv.h")
+        set(ARTVOCAL_ASIO_INCLUDES
+            "${ARTVOCAL_ASIO_SDK_DIR}/common"
+            "${ARTVOCAL_ASIO_SDK_DIR}/host"
+            "${ARTVOCAL_ASIO_SDK_DIR}/host/pc")
+    elseif(EXISTS "${ARTVOCAL_ASIO_SDK_DIR}/iasiodrv.h")
+        set(ARTVOCAL_ASIO_INCLUDES "${ARTVOCAL_ASIO_SDK_DIR}")
+    else()
+        message(FATAL_ERROR "ARTVOCAL_ASIO_SDK_DIR nao contem iasiodrv.h: ${ARTVOCAL_ASIO_SDK_DIR}")
+    endif()
+    message(STATUS "ASIO habilitado (SDK em ${ARTVOCAL_ASIO_SDK_DIR})")
+    target_include_directories(ArtVocal PRIVATE ${ARTVOCAL_ASIO_INCLUDES})
+    target_compile_definitions(ArtVocal PUBLIC JUCE_ASIO=1)
+else()
+    message(STATUS "ASIO desabilitado (defina ARTVOCAL_ASIO_SDK_DIR para habilitar)")
+endif()
+
 target_sources(ArtVocal PRIVATE
     Source/ChoirEngine.cpp
     Source/PluginProcessor.cpp
